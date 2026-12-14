@@ -1,0 +1,1240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaniMart - Marketplace Pertanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">🌱 Tani<span>Mart</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#produk">Produk</a>
+        <a href="#keranjang" onclick="bukaKeranjang(event)">Keranjang 🛒</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Selamat Datang di TaniMart</h1>
+        <p>
+            Marketplace pertanian yang menyediakan berbagai
+            kebutuhan pertanian. Temukan benih, pupuk,
+            peralatan, dan hasil panen berkualitas dengan
+            mudah dan praktis.
+        </p>
+        <a href="#produk" class="btn">Belanja Sekarang</a>
+    </div>
+    <img src="img/pertanian.jpg" alt="Foto Pertanian">
+</section>
+
+<!-- SEARCH -->
+<div class="search">
+    <input type="text" id="searchInput"
+        placeholder="Cari produk pertanian..."
+        onkeyup="searchProduct()">
+</div>
+
+<!-- KATEGORI -->
+<section class="container" id="kategori">
+    <h2 class="section-title">Jelajahi Kategori</h2>
+    <p class="section-desc">
+        Temukan kebutuhan pertanian berdasarkan kategori pilihan.
+    </p>
+
+    <div class="categories">
+        <div class="category" onclick="filterCategory('Benih')">
+            <div class="icon">🌱</div>
+            <h3>Benih</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Pupuk')">
+            <div class="icon">🌿</div>
+            <h3>Pupuk</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Alat Pertanian')">
+            <div class="icon">🚜</div>
+            <h3>Alat Pertanian</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Hasil Panen')">
+            <div class="icon">🥬</div>
+            <h3>Hasil Panen</h3>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUK -->
+<section class="container" id="produk">
+
+    <h2 class="section-title" id="judulProduk">
+        Semua Produk Pertanian
+    </h2>
+
+    <p class="section-desc">
+        Pilih produk berkualitas untuk mendukung kegiatan pertanian Anda.
+    </p>
+
+    <button class="btn" onclick="filterCategory('Semua')">
+        Lihat Semua Produk
+    </button>
+
+    <br><br>
+
+    <div class="products" id="productList">
+
+        <!-- KATEGORI BENIH -->
+
+        <div class="product" data-name="Jagung" data-category="Benih">
+            <img src="img/benih_jagung.jpg" alt="Benih Jagung">
+            <div class="product-info">
+                <h3>Benih Jagung</h3>
+                <p>Benih jagung berkualitas tinggi.</p>
+                <div class="price">Rp45.000</div>
+                <button onclick="addCart('Benih Jagung',45000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Benih Padi" data-category="Benih">
+            <img src="img/benih_padi.jpg" alt="Benih Padi">
+            <div class="product-info">
+                <h3>Benih Padi</h3>
+                <p>Benih padi unggul untuk pertanian.</p>
+                <div class="price">Rp50.000</div>
+                <button onclick="addCart('Benih Padi',50000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Benih Cabai" data-category="Benih">
+            <img src="img/benih_cabai.jpg" alt="Benih Cabai">
+            <div class="product-info">
+                <h3>Benih Cabai</h3>
+                <p>Benih cabai pilihan untuk ditanam.</p>
+                <div class="price">Rp20.000</div>
+                <button onclick="addCart('Benih Cabai',20000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Benih Tomat" data-category="Benih">
+            <img src="img/benih_tomat.jpg" alt="Benih Tomat">
+            <div class="product-info">
+                <h3>Benih Tomat</h3>
+                <p>Benih tomat berkualitas untuk petani.</p>
+                <div class="price">Rp18.000</div>
+                <button onclick="addCart('Benih Tomat',18000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <!-- KATEGORI PUPUK -->
+
+        <div class="product" data-name="Pupuk Organik" data-category="Pupuk">
+            <img src="img/pupuk.jpg" alt="Pupuk Organik">
+            <div class="product-info">
+                <h3>Pupuk Organik</h3>
+                <p>Pupuk alami untuk meningkatkan kesuburan tanah.</p>
+                <div class="price">Rp35.000</div>
+                <button onclick="addCart('Pupuk Organik',35000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Kompos" data-category="Pupuk">
+            <img src="img/pupuk_kompos.jpg" alt="Pupuk Kompos">
+            <div class="product-info">
+                <h3>Pupuk Kompos</h3>
+                <p>Pupuk dari bahan organik untuk tanaman.</p>
+                <div class="price">Rp30.000</div>
+                <button onclick="addCart('Pupuk Kompos',30000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk NPK" data-category="Pupuk">
+            <img src="img/pupuk_npk.jpg" alt="Pupuk NPK">
+            <div class="product-info">
+                <h3>Pupuk NPK</h3>
+                <p>Pupuk dengan kandungan nitrogen, fosfor, dan kalium.</p>
+                <div class="price">Rp75.000</div>
+                <button onclick="addCart('Pupuk NPK',75000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Urea" data-category="Pupuk">
+            <img src="img/pupuk_urea.jpg" alt="Pupuk Urea">
+            <div class="product-info">
+                <h3>Pupuk Urea</h3>
+                <p>Pupuk nitrogen untuk membantu pertumbuhan tanaman.</p>
+                <div class="price">Rp65.000</div>
+                <button onclick="addCart('Pupuk Urea',65000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Kandang" data-category="Pupuk">
+            <img src="img/pupuk_kandang.jpg" alt="Pupuk Kandang">
+            <div class="product-info">
+                <h3>Pupuk Kandang</h3>
+                <p>Pupuk alami dari kotoran hewan yang telah diolah.</p>
+                <div class="price">Rp25.000</div>
+                <button onclick="addCart('Pupuk Kandang',25000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Cair" data-category="Pupuk">
+            <img src="img/pupuk_cair.jpg" alt="Pupuk Cair">
+            <div class="product-info">
+                <h3>Pupuk Cair</h3>
+                <p>Pupuk cair untuk membantu memenuhi nutrisi tanaman.</p>
+                <div class="price">Rp40.000 / Liter</div>
+                <button onclick="addCart('Pupuk Cair',40000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Organik Granul" data-category="Pupuk">
+            <img src="img/pupuk-organik_granul.jpg" alt="Pupuk Organik Granul">
+            <div class="product-info">
+                <h3>Pupuk Organik Granul</h3>
+                <p>Pupuk organik berbentuk butiran untuk tanaman.</p>
+                <div class="price">Rp45.000</div>
+                <button onclick="addCart('Pupuk Organik Granul',45000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Pupuk Hayati" data-category="Pupuk">
+            <img src="img/pupuk_hayati.jpg" alt="Pupuk Hayati">
+            <div class="product-info">
+                <h3>Pupuk Hayati</h3>
+                <p>Pupuk dengan mikroorganisme yang bermanfaat bagi tanah.</p>
+                <div class="price">Rp55.000 / Liter</div>
+                <button onclick="addCart('Pupuk Hayati',55000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <!-- KATEGORI ALAT PERTANIAN -->
+
+        <div class="product" data-name="Sekop Tanaman" data-category="Alat Pertanian">
+            <img src="img/sekop.jpg" alt="Sekop Tanaman">
+            <div class="product-info">
+                <h3>Sekop Tanaman</h3>
+                <p>Alat untuk menggali dan memindahkan tanah.</p>
+                <div class="price">Rp25.000</div>
+                <button onclick="addCart('Sekop Tanaman',25000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Cangkul" data-category="Alat Pertanian">
+            <img src="img/cangkul.jpg" alt="Cangkul">
+            <div class="product-info">
+                <h3>Cangkul</h3>
+                <p>Alat untuk mengolah dan menggemburkan tanah.</p>
+                <div class="price">Rp65.000</div>
+                <button onclick="addCart('Cangkul',65000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Sprayer Tanaman" data-category="Alat Pertanian">
+            <img src="img/sprayer.jpg" alt="Sprayer Tanaman">
+            <div class="product-info">
+                <h3>Sprayer Tanaman</h3>
+                <p>Alat penyemprot cairan untuk tanaman.</p>
+                <div class="price">Rp85.000</div>
+                <button onclick="addCart('Sprayer Tanaman',85000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Traktor Mini" data-category="Alat Pertanian">
+            <img src="img/traktor.jpg" alt="Traktor Mini">
+            <div class="product-info">
+                <h3>Traktor Mini</h3>
+                <p>Alat bantu untuk mengolah lahan pertanian.</p>
+                <div class="price">Rp2.500.000</div>
+                <button onclick="addCart('Traktor Mini',2500000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Gunting Tanaman" data-category="Alat Pertanian">
+            <img src="img/gunting_tanaman.jpg" alt="Gunting Tanaman">
+            <div class="product-info">
+                <h3>Gunting Tanaman</h3>
+                <p>Untuk memotong ranting dan daun tanaman.</p>
+                <div class="price">Rp35.000</div>
+                <button onclick="addCart('Gunting Tanaman',35000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Selang Air" data-category="Alat Pertanian">
+            <img src="img/selang.jpg" alt="Selang Air">
+            <div class="product-info">
+                <h3>Selang Air</h3>
+                <p>Selang untuk membantu penyiraman tanaman.</p>
+                <div class="price">Rp55.000 / Meter</div>
+                <button onclick="addCart('Selang Air',55000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Mesin Pemotong Rumput" data-category="Alat Pertanian">
+            <img src="img/mesin_pemotong_rumput.jpg" alt="Mesin Pemotong Rumput">
+            <div class="product-info">
+                <h3>Mesin Pemotong Rumput</h3>
+                <p>Alat untuk merapikan rumput di lahan.</p>
+                <div class="price">Rp450.000</div>
+                <button onclick="addCart('Mesin Pemotong Rumput',450000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Garpu Taman" data-category="Alat Pertanian">
+            <img src="img/garpu_taman.jpg" alt="Garpu Taman">
+            <div class="product-info">
+                <h3>Garpu Taman</h3>
+                <p>Alat untuk menggemburkan dan mengolah tanah.</p>
+                <div class="price">Rp40.000</div>
+                <button onclick="addCart('Garpu Taman',40000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <!-- KATEGORI HASIL PANEN -->
+
+        <div class="product" data-name="Sayur Segar" data-category="Hasil Panen">
+            <img src="img/sayurann.jpg" alt="Sayur Segar">
+            <div class="product-info">
+                <h3>Sayur Segar</h3>
+                <p>Sayuran segar langsung dari hasil panen petani.</p>
+                <div class="price">Rp5.000</div>
+                <button onclick="addCart('Sayur Segar',5000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Tomat Segar" data-category="Hasil Panen">
+            <img src="img/tomat.jpg" alt="Tomat Segar">
+            <div class="product-info">
+                <h3>Tomat Segar</h3>
+                <p>Tomat segar berkualitas untuk kebutuhan dapur.</p>
+                <div class="price">Rp15.000 / Kg</div>
+                <button onclick="addCart('Tomat Segar',15000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Cabai Merah" data-category="Hasil Panen">
+            <img src="img/cabai.jpg" alt="Cabai Merah">
+            <div class="product-info">
+                <h3>Cabai Merah</h3>
+                <p>Cabai merah segar hasil panen petani.</p>
+                <div class="price">Rp30.000 / Kg</div>
+                <button onclick="addCart('Cabai Merah',30000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Wortel" data-category="Hasil Panen">
+            <img src="img/wortel.jpg" alt="Wortel">
+            <div class="product-info">
+                <h3>Wortel</h3>
+                <p>Wortel segar kaya vitamin untuk konsumsi keluarga.</p>
+                <div class="price">Rp18.000 / Kg</div>
+                <button onclick="addCart('Wortel',18000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Kentang" data-category="Hasil Panen">
+            <img src="img/kentang.jpg" alt="Kentang">
+            <div class="product-info">
+                <h3>Kentang</h3>
+                <p>Kentang pilihan langsung dari hasil pertanian.</p>
+                <div class="price">Rp22.000 / Kg</div>
+                <button onclick="addCart('Kentang',22000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+        <div class="product" data-name="Bawang Merah" data-category="Hasil Panen">
+            <img src="img/Bawang.jpg" alt="Bawang Merah">
+            <div class="product-info">
+                <h3>Bawang Merah</h3>
+                <p>Bawang merah segar untuk kebutuhan memasak.</p>
+                <div class="price">Rp28.000 / Kg</div>
+                <button onclick="addCart('Bawang Merah',28000)">+ Tambah Keranjang</button>
+            </div>
+        </div>
+
+
+        <div class="product" data-name="Jagung Manis" data-category="Hasil Panen">
+    <img src="img/jagung_manis.jpg" alt="Jagung Manis">
+    <div class="product-info">
+        <h3>Jagung Manis</h3>
+        <p>Jagung manis segar hasil panen berkualitas.</p>
+        <div class="price">Rp5.000 / 3 Buah</div>
+        <button onclick="addCart('Jagung Manis',5000)">+ Tambah Keranjang</button>
+    </div>
+</div>
+
+    </div>
+</section>
+
+<!-- KERANJANG -->
+<section class="cart" id="keranjang">
+
+    <h2 class="section-title">🛒 Keranjang Belanja</h2>
+
+    <div id="cartList">Keranjang masih kosong.</div>
+
+    <h3 class="total">
+        Total: <span id="total">Rp0</span>
+    </h3>
+
+    <div class="checkout">
+        <h3>Data Pembeli</h3>
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+        <input type="tel" id="hp" placeholder="Nomor HP">
+        <textarea id="alamat" placeholder="Alamat Lengkap"></textarea>
+
+        <button class="btn" onclick="checkout()">
+            Checkout Sekarang
+        </button>
+    </div>
+</section>
+
+<!-- POPUP CHECKOUT -->
+<div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-box">
+
+        <div class="checkout-header">
+            <h2>🛒 Checkout Pesanan</h2>
+            <button class="close-checkout" onclick="tutupCheckout()">×</button>
+        </div>
+
+        <div class="checkout-content">
+
+            <div class="checkout-product">
+                <h3 id="checkoutNamaProduk">Nama Produk</h3>
+                <p>
+                    <span id="checkoutHargaLabel">Harga produk:</span>
+                    <strong id="checkoutHarga">Rp0</strong>
+                </p>
+            </div>
+
+            <div class="checkout-section">
+                <h3>📦 Detail Pesanan</h3>
+
+                <label for="checkoutQty">Jumlah Produk</label>
+                <input type="number" id="checkoutQty"
+                    value="1" min="1" step="1"
+                    oninput="updateTotalCheckout()">
+
+                <div id="checkoutBeratSection"
+                    style="display:none; margin-top:16px; margin-bottom:15px;">
+
+                    <label for="checkoutBerat" id="checkoutBeratLabel">
+                        Pilih Ukuran Produk
+                    </label>
+
+                    <select id="checkoutBerat"
+                        onchange="updateTotalCheckout()"
+                        style="width:100%; padding:15px; margin-top:10px;
+                        border:1px solid #ddd; border-radius:12px;
+                        font-size:16px;">
+                    </select>
+
+                    <small id="checkoutUkuranPetunjuk"
+                        style="display:block; margin-top:8px; color:#718078;">
+                        Pilih ukuran produk sesuai kebutuhan.
+                    </small>
+                </div>
+
+                <div id="checkoutRingkasan"
+                    style="margin:10px 0; color:#718078; font-size:14px;">
+                </div>
+
+                <div class="checkout-total">
+                    Total Pembayaran:
+                    <strong id="checkoutTotal">Rp0</strong>
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h3>👤 Informasi Pembeli</h3>
+
+                <input type="text" id="checkoutNama"
+                    placeholder="Masukkan Nama Lengkap">
+
+                <input type="tel" id="checkoutHP"
+                    placeholder="Masukkan Nomor WhatsApp">
+
+                <textarea id="checkoutAlamat"
+                    placeholder="Masukkan Alamat Lengkap Pengiriman"></textarea>
+            </div>
+
+            <div class="checkout-section">
+                <h3>💬 Catatan Pesanan (Opsional)</h3>
+                <textarea id="checkoutCatatan"
+                    placeholder="Contoh: Mohon kemas produk dengan aman..."></textarea>
+            </div>
+
+            <button class="btn-buat-pesanan" onclick="prosesCheckout()">
+                Buat Pesanan Sekarang →
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🌱 TaniMart</h2>
+    <p>Marketplace Pertanian Indonesia</p>
+    <p>Belanja Mudah, Petani Sejahtera.</p>
+    <br>
+    <p>&copy; 2026 TaniMart. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// =================================
+// KERANJANG BELANJA
+// =================================
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addCart(name, price) {
+
+    let item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            qty: 1
+        });
+    }
+
+    saveCart();
+}
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+}
+
+function showCart() {
+
+    let cartList = document.getElementById("cartList");
+    let total = 0;
+
+    cartList.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartList.textContent = "Keranjang masih kosong.";
+    }
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.qty;
+
+        let row = document.createElement("div");
+        row.className = "cart-item";
+
+        let info = document.createElement("div");
+
+        let nama = document.createElement("b");
+        nama.textContent = item.name;
+
+        let detail = document.createElement("p");
+        detail.textContent =
+            "Rp" + item.price.toLocaleString("id-ID") +
+            " x " + item.qty;
+
+        info.append(nama, detail);
+
+        let actions = document.createElement("div");
+
+        let kurang = document.createElement("button");
+        kurang.textContent = "-";
+        kurang.onclick = () => changeQty(index, -1);
+
+        let tambah = document.createElement("button");
+        tambah.textContent = "+";
+        tambah.onclick = () => changeQty(index, 1);
+
+        let hapus = document.createElement("button");
+        hapus.textContent = "Hapus";
+        hapus.onclick = () => removeCart(index);
+
+        actions.append(kurang, tambah, hapus);
+        row.append(info, actions);
+
+        cartList.appendChild(row);
+    });
+
+    document.getElementById("total").innerText =
+        "Rp" + total.toLocaleString("id-ID");
+}
+
+function changeQty(index, amount) {
+
+    cart[index].qty += amount;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+}
+
+function removeCart(index) {
+    cart.splice(index, 1);
+    saveCart();
+}
+
+// =================================
+// FILTER KATEGORI
+// =================================
+
+function filterCategory(kategori) {
+
+    let products = document.querySelectorAll(".product");
+    let judul = document.getElementById("judulProduk");
+
+    document.getElementById("searchInput").value = "";
+
+    products.forEach(product => {
+
+        let jenis = product.dataset.category;
+
+        product.style.display =
+            (kategori === "Semua" || jenis === kategori)
+            ? "block"
+            : "none";
+    });
+
+    judul.innerText =
+        kategori === "Semua"
+        ? "Semua Produk Pertanian"
+        : "Kategori " + kategori;
+
+    document.getElementById("produk").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// =================================
+// PENCARIAN PRODUK
+// =================================
+
+function searchProduct() {
+
+    let keyword = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+
+        let name = product.dataset.name.toLowerCase();
+
+        product.style.display =
+            name.includes(keyword) ? "block" : "none";
+    });
+
+    document.getElementById("judulProduk").innerText =
+        "Hasil Pencarian Produk";
+}
+
+// =================================
+// CHECKOUT KERANJANG
+// =================================
+
+function checkout() {
+
+    let nama = document.getElementById("nama").value.trim();
+    let hp = document.getElementById("hp").value.trim();
+    let alamat = document.getElementById("alamat").value.trim();
+
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    if (!nama || !hp || !alamat) {
+        alert("Mohon lengkapi data pembeli!");
+        return;
+    }
+
+    let total = cart.reduce((sum, item) => {
+        return sum + item.price * item.qty;
+    }, 0);
+
+    alert(
+        "PESANAN BERHASIL DIBUAT!\n\n" +
+        "Nama: " + nama +
+        "\nNomor HP: " + hp +
+        "\nAlamat: " + alamat +
+        "\nTotal Belanja: Rp" +
+        total.toLocaleString("id-ID")
+    );
+
+    cart = [];
+    saveCart();
+
+    document.getElementById("nama").value = "";
+    document.getElementById("hp").value = "";
+    document.getElementById("alamat").value = "";
+}
+
+// =================================
+// BUKA DAN TUTUP KERANJANG
+// =================================
+
+function bukaKeranjang(event) {
+
+    event.preventDefault();
+
+    const keranjang = document.getElementById("keranjang");
+
+    keranjang.classList.toggle("cart-open");
+
+    if (keranjang.classList.contains("cart-open")) {
+        keranjang.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+// ======================================
+// PENGATURAN CHECKOUT PRODUK
+// ======================================
+
+let produkCheckout = {
+    nama: "",
+    harga: 0,
+    kategori: ""
+};
+
+// Produk hasil panen yang memiliki pilihan berat
+const produkHasilPanenBerat = [
+    "Tomat Segar",
+    "Cabai Merah",
+    "Wortel",
+    "Kentang",
+    "Bawang Merah"
+];
+
+// MEMBUAT TOMBOL CHECKOUT PADA SEMUA PRODUK
+
+document.querySelectorAll(".product").forEach(product => {
+
+    let tombol = product.querySelector(
+        'button[onclick^="addCart"]'
+    );
+
+    if (!tombol) return;
+
+    let data = tombol.getAttribute("onclick").match(
+        /addCart\('([^']+)',\s*(\d+)\)/
+    );
+
+    if (!data) return;
+
+    let nama = data[1];
+    let harga = Number(data[2]);
+    let kategori = product.dataset.category || "";
+
+    let btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.className = "btn-produk-checkout";
+    btn.textContent = "Checkout →";
+
+    btn.onclick = function() {
+        bukaCheckout(nama, harga, kategori);
+    };
+
+    tombol.insertAdjacentElement("afterend", btn);
+});
+
+// ======================================
+// BUKA POPUP CHECKOUT
+// ======================================
+
+function bukaCheckout(nama, harga, kategori) {
+
+    produkCheckout.nama = nama;
+    produkCheckout.harga = harga;
+    produkCheckout.kategori = kategori;
+
+    let isPupuk = kategori === "Pupuk";
+    let isSelang = nama === "Selang Air";
+    let isCangkul = nama === "Cangkul";
+    let isSayurSegar = nama === "Sayur Segar";
+
+    let isPupukLiter =
+        nama === "Pupuk Cair" ||
+        nama === "Pupuk Hayati";
+
+    let isHasilPanenBerat =
+        kategori === "Hasil Panen" &&
+        produkHasilPanenBerat.includes(nama);
+
+    document.getElementById("checkoutNamaProduk").textContent = nama;
+
+    let labelHarga =
+        isPupukLiter ? "Harga per liter:" :
+        isPupuk || isHasilPanenBerat ? "Harga per kg:" :
+        isSelang ? "Harga per meter:" : "Harga produk:";
+
+    document.getElementById("checkoutHargaLabel").textContent =
+        labelHarga;
+
+    document.getElementById("checkoutHarga").textContent =
+        "Rp" + harga.toLocaleString("id-ID") +
+        (isPupukLiter ? " / liter" :
+         isPupuk || isHasilPanenBerat ? " / kg" :
+         isSelang ? " / meter" : "");
+
+    let bagianUkuran =
+        document.getElementById("checkoutBeratSection");
+
+    let pilihanUkuran =
+        document.getElementById("checkoutBerat");
+
+    let labelUkuran =
+        document.getElementById("checkoutBeratLabel");
+
+    let petunjuk =
+        document.getElementById("checkoutUkuranPetunjuk");
+
+    let perluUkuran =
+        isPupuk || isSelang || isCangkul ||
+        isHasilPanenBerat || isSayurSegar;
+
+    bagianUkuran.style.display = perluUkuran ? "block" : "none";
+
+    // PILIHAN NAMA SAYURAN
+    if (isSayurSegar) {
+
+        labelUkuran.textContent = "Pilih Nama Sayuran";
+
+        pilihanUkuran.innerHTML = `
+            <option value="Bayam">Bayam</option>
+            <option value="Kangkung">Kangkung</option>
+            <option value="Sawi">Sawi</option>
+            <option value="Kol">Kol</option>
+            <option value="Buncis">Buncis</option>
+            <option value="Brokoli">Brokoli</option>
+            <option value="Selada">Selada</option>
+            <option value="Timun">Timun</option>
+            <option value="Wortel">Wortel</option>
+            <option value="Terong">Terong</option>
+            <option value="Pakcoy">Pakcoy</option>
+        `;
+
+        pilihanUkuran.value = "Bayam";
+
+        petunjuk.textContent =
+            "Silakan pilih jenis sayuran yang ingin dibeli.";
+
+    }
+
+    // PILIHAN CANGKUL
+    else if (isCangkul) {
+
+        labelUkuran.textContent = "Pilih Jenis Gagang Cangkul";
+
+        pilihanUkuran.innerHTML = `
+            <option value="Besi">Cangkul Gagang Besi</option>
+            <option value="Kayu">Cangkul Gagang Kayu</option>
+        `;
+
+        pilihanUkuran.value = "Besi";
+
+        petunjuk.textContent =
+            "Silakan pilih jenis gagang cangkul sesuai kebutuhan.";
+
+    }
+
+    // PILIHAN SELANG AIR
+    else if (isSelang) {
+
+        labelUkuran.textContent = "Pilih Panjang Selang Air";
+
+        pilihanUkuran.innerHTML = `
+            <option value="0.5">0,5 Meter</option>
+            <option value="1">1 Meter</option>
+            <option value="2">2 Meter</option>
+            <option value="3">3 Meter</option>
+            <option value="5">5 Meter</option>
+            <option value="10">10 Meter</option>
+            <option value="15">15 Meter</option>
+            <option value="20">20 Meter</option>
+        `;
+
+        pilihanUkuran.value = "1";
+
+        petunjuk.textContent =
+            "Pilih panjang selang sesuai kebutuhan. Harga dihitung per meter.";
+
+    }
+
+    // PILIHAN PUPUK CAIR
+    else if (isPupukLiter) {
+
+        labelUkuran.textContent = "Pilih Isi Pupuk per Kemasan";
+
+        pilihanUkuran.innerHTML = `
+            <option value="0.5">500 ml</option>
+            <option value="1">1 Liter</option>
+            <option value="5">5 Liter</option>
+            <option value="10">10 Liter</option>
+            <option value="20">20 Liter</option>
+        `;
+
+        pilihanUkuran.value = "1";
+
+        petunjuk.textContent =
+            "Pilih isi pupuk cair sesuai kebutuhan.";
+
+    }
+
+    // PILIHAN BERAT PUPUK
+    else if (isPupuk) {
+
+        labelUkuran.textContent = "Pilih Berat Pupuk per Kemasan";
+
+        pilihanUkuran.innerHTML = `
+            <option value="0.5">500 gram</option>
+            <option value="1">1 Kg</option>
+            <option value="5">5 Kg</option>
+            <option value="10">10 Kg</option>
+            <option value="25">25 Kg</option>
+            <option value="50">50 Kg</option>
+        `;
+
+        pilihanUkuran.value = "0.5";
+
+        petunjuk.textContent =
+            "Pilih berat pupuk sesuai kebutuhan.";
+
+    }
+
+    // PILIHAN BERAT HASIL PANEN
+    else if (isHasilPanenBerat) {
+
+        labelUkuran.textContent = "Pilih Berat Hasil Panen";
+
+        pilihanUkuran.innerHTML = `
+            <option value="0.5">500 gram</option>
+            <option value="1">1 Kg</option>
+            <option value="2">2 Kg</option>
+            <option value="3">3 Kg</option>
+            <option value="4">4 Kg</option>
+            <option value="5">5 Kg</option>
+            <option value="10">10 Kg</option>
+        `;
+
+        pilihanUkuran.value = "0.5";
+
+        petunjuk.textContent =
+            "Pilih berat hasil panen sesuai kebutuhan pembelian.";
+
+    }
+
+    document.getElementById("checkoutQty").value = 1;
+    document.getElementById("checkoutNama").value = "";
+    document.getElementById("checkoutHP").value = "";
+    document.getElementById("checkoutAlamat").value = "";
+    document.getElementById("checkoutCatatan").value = "";
+
+    updateTotalCheckout();
+
+    document.getElementById("checkoutModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// ======================================
+// HITUNG TOTAL PEMBAYARAN
+// ======================================
+
+function updateTotalCheckout() {
+
+    let qtyInput = document.getElementById("checkoutQty");
+    let qty = Number(qtyInput.value);
+
+    if (!Number.isInteger(qty) || qty < 1) {
+        qty = 1;
+        qtyInput.value = 1;
+    }
+
+    let isPupuk = produkCheckout.kategori === "Pupuk";
+    let isSelang = produkCheckout.nama === "Selang Air";
+    let isCangkul = produkCheckout.nama === "Cangkul";
+    let isSayurSegar = produkCheckout.nama === "Sayur Segar";
+
+    let isPupukLiter =
+        produkCheckout.nama === "Pupuk Cair" ||
+        produkCheckout.nama === "Pupuk Hayati";
+
+    let isHasilPanenBerat =
+        produkCheckout.kategori === "Hasil Panen" &&
+        produkHasilPanenBerat.includes(produkCheckout.nama);
+
+    // Sayur Segar tidak menggunakan perhitungan berat
+    let perluUkuran =
+        isPupuk || isSelang || isHasilPanenBerat;
+
+    let ukuran = perluUkuran
+        ? Number(document.getElementById("checkoutBerat").value)
+        : 1;
+
+    let total = produkCheckout.harga * ukuran * qty;
+
+    document.getElementById("checkoutTotal").textContent =
+        "Rp" + total.toLocaleString("id-ID");
+
+    let ringkasan = "";
+
+    if (isSayurSegar) {
+
+        let namaSayur =
+            document.getElementById("checkoutBerat").value;
+
+        ringkasan =
+            "Nama sayuran: " + namaSayur +
+            " | Jumlah: " + qty + " produk";
+
+    }
+
+    else if (isCangkul) {
+
+        let gagang =
+            document.getElementById("checkoutBerat").value;
+
+        ringkasan =
+            "Jenis gagang: " +
+            (gagang === "Besi" ? "Gagang Besi" : "Gagang Kayu") +
+            " | Jumlah: " + qty + " cangkul";
+
+    }
+
+    else if (isSelang) {
+
+        ringkasan =
+            "Panjang per produk: " + ukuran + " meter" +
+            " × " + qty + " produk" +
+            " | Total panjang: " + (ukuran * qty) + " meter";
+
+    }
+
+    else if (isHasilPanenBerat) {
+
+        let ukuranLabel =
+            ukuran === 0.5 ? "500 gram" : ukuran + " kg";
+
+        ringkasan =
+            ukuranLabel + " × " + qty + " pembelian" +
+            " | Total berat: " + (ukuran * qty) + " kg";
+
+    }
+
+    else if (isPupuk) {
+
+        let satuan = isPupukLiter ? "liter" : "kg";
+
+        let ukuranLabel = isPupukLiter && ukuran === 0.5
+            ? "500 ml"
+            : ukuran + " " + satuan;
+
+        ringkasan =
+            ukuranLabel + " per kemasan × " + qty +
+            " kemasan | Total " + (ukuran * qty) + " " + satuan;
+
+    }
+
+    else {
+
+        ringkasan = "Jumlah pembelian: " + qty + " produk";
+
+    }
+
+    document.getElementById("checkoutRingkasan").textContent =
+        ringkasan;
+}
+
+// ======================================
+// TUTUP POPUP CHECKOUT
+// ======================================
+
+function tutupCheckout() {
+
+    document.getElementById("checkoutModal").classList.remove("active");
+
+    document.body.style.overflow = "";
+}
+
+// ======================================
+// PROSES PESANAN
+// ======================================
+
+function prosesCheckout() {
+
+    let nama = document.getElementById("checkoutNama").value.trim();
+    let hp = document.getElementById("checkoutHP").value.trim();
+    let alamat = document.getElementById("checkoutAlamat").value.trim();
+    let catatan = document.getElementById("checkoutCatatan").value.trim();
+
+    let qty = Number(document.getElementById("checkoutQty").value);
+
+    let isPupuk = produkCheckout.kategori === "Pupuk";
+    let isSelang = produkCheckout.nama === "Selang Air";
+    let isCangkul = produkCheckout.nama === "Cangkul";
+    let isSayurSegar = produkCheckout.nama === "Sayur Segar";
+
+    let isPupukLiter =
+        produkCheckout.nama === "Pupuk Cair" ||
+        produkCheckout.nama === "Pupuk Hayati";
+
+    let isHasilPanenBerat =
+        produkCheckout.kategori === "Hasil Panen" &&
+        produkHasilPanenBerat.includes(produkCheckout.nama);
+
+    let pilihan =
+        document.getElementById("checkoutBerat").value;
+
+    // Sayur Segar tidak menggunakan perhitungan berat
+    let perluUkuran =
+        isPupuk || isSelang || isHasilPanenBerat;
+
+    let ukuran = perluUkuran ? Number(pilihan) : 1;
+
+    if (!nama || !hp || !alamat) {
+        alert("Mohon lengkapi nama, nomor WhatsApp, dan alamat!");
+        return;
+    }
+
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert("Jumlah produk harus minimal 1!");
+        return;
+    }
+
+    if (perluUkuran &&
+        (!Number.isFinite(ukuran) || ukuran <= 0)) {
+        alert("Silakan pilih ukuran produk!");
+        return;
+    }
+
+    let total = produkCheckout.harga * ukuran * qty;
+    let detailJumlah = "";
+
+    if (isSayurSegar) {
+
+        detailJumlah =
+            "\nNama sayuran: " + pilihan +
+            "\nJumlah produk: " + qty;
+
+    }
+
+    else if (isCangkul) {
+
+        detailJumlah =
+            "\nJenis gagang: " +
+            (pilihan === "Besi" ? "Gagang Besi" : "Gagang Kayu") +
+            "\nJumlah produk: " + qty + " cangkul";
+
+    }
+
+    else if (isSelang) {
+
+        detailJumlah =
+            "\nPanjang per produk: " + ukuran + " meter" +
+            "\nJumlah produk: " + qty +
+            "\nTotal panjang selang: " + (ukuran * qty) + " meter";
+
+    }
+
+    else if (isHasilPanenBerat) {
+
+        detailJumlah =
+            "\nBerat per pembelian: " +
+            (ukuran === 0.5 ? "500 gram" : ukuran + " kg") +
+            "\nJumlah pembelian: " + qty +
+            "\nTotal berat: " + (ukuran * qty) + " kg";
+
+    }
+
+    else if (isPupukLiter) {
+
+        detailJumlah =
+            "\nIsi per kemasan: " +
+            (ukuran === 0.5 ? "500 ml" : ukuran + " liter") +
+            "\nJumlah kemasan: " + qty +
+            "\nTotal isi: " + (ukuran * qty) + " liter";
+
+    }
+
+    else if (isPupuk) {
+
+        detailJumlah =
+            "\nBerat per kemasan: " +
+            (ukuran === 0.5 ? "500 gram" : ukuran + " kg") +
+            "\nJumlah kemasan: " + qty +
+            "\nTotal berat: " + (ukuran * qty) + " kg";
+
+    }
+
+    else {
+
+        detailJumlah = "\nJumlah produk: " + qty;
+
+    }
+
+    let konfirmasi = confirm(
+        "KONFIRMASI PESANAN TANIMART\n\n" +
+        "Produk: " + produkCheckout.nama +
+        detailJumlah +
+        "\nNama: " + nama +
+        "\nWhatsApp: " + hp +
+        "\nAlamat: " + alamat +
+        "\nCatatan: " + (catatan || "-") +
+        "\n\nTotal: Rp" + total.toLocaleString("id-ID") +
+        "\n\nApakah pesanan sudah benar?"
+    );
+
+    if (!konfirmasi) return;
+
+    alert(
+        "🎉 PESANAN BERHASIL DIBUAT!\n\n" +
+        "Terima kasih " + nama +
+        " telah berbelanja di TaniMart.\n\n" +
+        "Total pembayaran: Rp" +
+        total.toLocaleString("id-ID")
+    );
+
+    tutupCheckout();
+}
+
+// ======================================
+// TUTUP POPUP JIKA KLIK AREA LUAR
+// ======================================
+
+document.getElementById("checkoutModal")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            tutupCheckout();
+        }
+
+    });
+
+// TAMPILKAN KERANJANG SAAT HALAMAN DIBUKA
+
+showCart();
+
+</script>
+
+</body>
+</html>
